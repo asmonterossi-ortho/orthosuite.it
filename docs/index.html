@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- IUBENDA: incollare qui lo script del banner -->
+<link rel="icon" type="image/png" href="/img/ortho-route.png"><link rel="stylesheet" href="/css/fonts.css">
+<title>Ortho Suite – documentazione ortodontica automatica</title>
+<meta name="description" content="Ortho Route smista le foto cliniche nelle cartelle dei pazienti, Ortho Deck crea la presentazione del caso in Keynote o PowerPoint. Per Mac e Windows. Non è un dispositivo medico.">
+
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#1D4ED8;text-decoration:none}a:hover{color:#1E3A8A}
+h1,h2,h3{font-family:'Inter Display',Inter,system-ui,sans-serif}
+.os-anim *{animation-duration:12s;animation-iteration-count:infinite;animation-timing-function:ease-in-out}
+.os-s1{animation-name:os-s1}.os-s2{animation-name:os-s2}.os-s3{animation-name:os-s3}
+.os-flash{animation-name:os-flash}
+.os-t1{animation-name:os-t1}.os-t2{animation-name:os-t2}.os-t3{animation-name:os-t3}
+.os-sd{animation-name:os-sd}
+.os-bar{transform-box:fill-box;transform-origin:0 50%;animation-name:os-bar}
+.os-ok{animation-name:os-ok}
+.os-pop{transform-box:fill-box;transform-origin:50% 50%;animation-name:os-pop}
+@keyframes os-s1{0%,28%{opacity:1}32%,96%{opacity:0}100%{opacity:1}}
+@keyframes os-s2{0%,30%{opacity:0}34%,61%{opacity:1}65%,100%{opacity:0}}
+@keyframes os-s3{0%,63%{opacity:0}67%,94%{opacity:1}98%,100%{opacity:0}}
+@keyframes os-flash{0%,5%{opacity:0}6%{opacity:.9}8%,12%{opacity:0}13%{opacity:.9}15%,19%{opacity:0}20%{opacity:.9}22%,100%{opacity:0}}
+@keyframes os-t1{0%,6%{opacity:0;transform:translateX(-40px)}9%,100%{opacity:1;transform:translateX(0)}}
+@keyframes os-t2{0%,13%{opacity:0;transform:translateX(-40px)}16%,100%{opacity:1;transform:translateX(0)}}
+@keyframes os-t3{0%,20%{opacity:0;transform:translateX(-40px)}23%,100%{opacity:1;transform:translateX(0)}}
+@keyframes os-sd{0%,35%{transform:translateX(-90px)}43%,100%{transform:translateX(0)}}
+@keyframes os-bar{0%,45%{transform:scaleX(0)}57%,100%{transform:scaleX(1)}}
+@keyframes os-ok{0%,56%{opacity:0}59%,100%{opacity:1}}
+@keyframes os-pop{0%,73%{opacity:0;transform:scale(.85)}79%,100%{opacity:1;transform:scale(1)}}
+@media (prefers-reduced-motion: reduce){.os-anim *{animation:none!important}.os-s1,.os-s2{opacity:0}}
+.or-anim *{animation-duration:11s;animation-iteration-count:infinite;animation-timing-function:ease-in-out}
+.or-s1{animation-name:or-s1}.or-s2{animation-name:or-s2}
+.or-sd{animation-name:or-sd}
+.or-bar{transform-box:fill-box;transform-origin:0 50%;animation-name:or-bar}
+.or-f1{transform-box:fill-box;transform-origin:50% 50%;animation-name:or-f1}
+.or-f2{animation-name:or-f2}.or-f3{animation-name:or-f3}.or-f4{animation-name:or-f4}
+@keyframes or-s1{0%,42%{opacity:1}46%,96%{opacity:0}100%{opacity:1}}
+@keyframes or-s2{0%,44%{opacity:0}48%,94%{opacity:1}98%,100%{opacity:0}}
+@keyframes or-sd{0%,4%{transform:translateX(-110px)}14%,100%{transform:translateX(0)}}
+@keyframes or-bar{0%,16%{transform:scaleX(0)}40%,100%{transform:scaleX(1)}}
+@keyframes or-f1{0%,50%{opacity:0;transform:scale(.8)}55%,100%{opacity:1;transform:scale(1)}}
+@keyframes or-f2{0%,60%{opacity:0;transform:translateY(10px)}64%,100%{opacity:1;transform:translateY(0)}}
+@keyframes or-f3{0%,67%{opacity:0;transform:translateY(10px)}71%,100%{opacity:1;transform:translateY(0)}}
+@keyframes or-f4{0%,74%{opacity:0;transform:translateY(10px)}78%,100%{opacity:1;transform:translateY(0)}}
+@media (prefers-reduced-motion: reduce){.or-anim *{animation:none!important}.or-s1{opacity:0}}
+.od-anim *{animation-duration:10s;animation-iteration-count:infinite;animation-timing-function:ease-in-out}
+.od-win{animation-name:od-win}.od-sl{animation-name:od-sl}.od-l1{animation-name:od-l1}.od-l2{animation-name:od-l2}
+@keyframes od-win{0%,30%{opacity:1}40%,96%{opacity:0}100%{opacity:1}}
+@keyframes od-sl{0%,34%{opacity:0}44%,90%{opacity:1}96%,100%{opacity:0}}
+@keyframes od-l1{0%,30%{opacity:1}36%,96%{opacity:0}100%{opacity:1}}
+@keyframes od-l2{0%,40%{opacity:0}46%,90%{opacity:1}96%,100%{opacity:0}}
+.od-p1{transform-box:fill-box;transform-origin:50% 50%;animation-name:od-p1}
+@keyframes od-p1{0%,30%{transform:translate(-140px,35px) rotate(-6deg) scale(.85)}46%,92%{transform:translate(0,0) rotate(0) scale(1)}97%{transform:translate(-140px,35px) rotate(-6deg) scale(.85);opacity:0}100%{transform:translate(-140px,35px) rotate(-6deg) scale(.85);opacity:1}}
+.od-p2{transform-box:fill-box;transform-origin:50% 50%;animation-name:od-p2}
+@keyframes od-p2{0%,32%{transform:translate(155px,-65px) rotate(4deg) scale(.85)}48%,92%{transform:translate(0,0) rotate(0) scale(1)}97%{transform:translate(155px,-65px) rotate(4deg) scale(.85);opacity:0}100%{transform:translate(155px,-65px) rotate(4deg) scale(.85);opacity:1}}
+.od-p3{transform-box:fill-box;transform-origin:50% 50%;animation-name:od-p3}
+@keyframes od-p3{0%,34%{transform:translate(140px,-65px) rotate(-3deg) scale(.85)}50%,92%{transform:translate(0,0) rotate(0) scale(1)}97%{transform:translate(140px,-65px) rotate(-3deg) scale(.85);opacity:0}100%{transform:translate(140px,-65px) rotate(-3deg) scale(.85);opacity:1}}
+.od-p4{transform-box:fill-box;transform-origin:50% 50%;animation-name:od-p4}
+@keyframes od-p4{0%,36%{transform:translate(-225px,45px) rotate(7deg) scale(.85)}52%,92%{transform:translate(0,0) rotate(0) scale(1)}97%{transform:translate(-225px,45px) rotate(7deg) scale(.85);opacity:0}100%{transform:translate(-225px,45px) rotate(7deg) scale(.85);opacity:1}}
+.od-p5{transform-box:fill-box;transform-origin:50% 50%;animation-name:od-p5}
+@keyframes od-p5{0%,38%{transform:translate(70px,-55px) rotate(-5deg) scale(.85)}54%,92%{transform:translate(0,0) rotate(0) scale(1)}97%{transform:translate(70px,-55px) rotate(-5deg) scale(.85);opacity:0}100%{transform:translate(70px,-55px) rotate(-5deg) scale(.85);opacity:1}}
+@media (prefers-reduced-motion: reduce){.od-anim *{animation:none!important}.od-win,.od-l1{opacity:0}}
+html{scroll-behavior:smooth}section{scroll-margin-top:16px}
+h1,h2,h3{text-wrap:balance}p,li{text-wrap:pretty}
+.btn{display:inline-block;transition:transform 180ms cubic-bezier(.23,1,.32,1),background-color 180ms ease,border-color 180ms ease}
+.btn:hover{transform:translateY(-1px)}.btn:active{transform:scale(.97)}
+.btn-pri:hover{background:#1E40AF!important;color:#FFFFFF!important}
+.btn-ink:hover{background:#1E293B!important;color:#FFFFFF!important}
+.btn-sec:hover{background:#F1F5F9!important;border-color:#94A3B8!important;color:#0B1B2B!important}
+.nav-l{transition:color 160ms ease}.nav-l:hover{color:#0B1B2B!important}
+a:focus-visible{outline:3px solid #93C5FD;outline-offset:3px;border-radius:10px}
+@media (max-width:720px){
+.nav-l{display:none}.nav-bar{flex-wrap:nowrap!important;padding:14px 20px!important}.nav-cta{padding:10px 14px!important;font-size:14px;white-space:nowrap}
+.logo-i{width:44px!important;height:44px!important}.logo-i1{margin-right:-18px!important}.logo-t{font-size:24px!important;letter-spacing:-0.4px!important}
+.hero-h{font-size:clamp(34px,10vw,56px)!important;letter-spacing:-1px!important;line-height:1.08!important}
+.hero{padding-top:48px!important}
+.sec-h{font-size:30px!important}.trust-c{border-left:none!important;padding:0!important}
+}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.btn,.nav-l{transition:none}.btn:hover,.btn:active{transform:none}}
+</style>
+</head>
+<body>
+<div style="font-family: Inter, system-ui, sans-serif; color: #0B1B2B; background: #FFFFFF; width: 100%">
+
+<!-- BARRA IN ALTO -->
+<header style="border-bottom: 1px solid #E5EAF0; background: #FFFFFF">
+<nav class="nav-bar" style="max-width: 1200px; margin: 0 auto; padding: 22px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="#inizio" style="display: flex; align-items: center; gap: 16px; color: #0B1B2B">
+<img class="logo-i logo-i1" src="/img/ortho-deck.png" alt="" style="width: 72px; height: 72px; margin-right: -30px">
+<img class="logo-i" src="/img/ortho-route.png" alt="" style="width: 72px; height: 72px">
+<span class="logo-t" style="font-family: 'Inter Display', sans-serif; font-weight: 800; font-size: 36px; letter-spacing: -0.8px; white-space: nowrap">Ortho Suite</span>
+</a>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px; font-size: 15px; font-weight: 500">
+<a class="nav-l" href="#come-funziona" style="color: #334155">Come funziona</a>
+<a class="nav-l" href="#ortho-route" style="color: #334155">Ortho Route</a>
+<a class="nav-l" href="#ortho-deck" style="color: #334155">Ortho Deck</a>
+<a class="nav-l" href="#prezzi" style="color: #334155">Prezzi</a>
+<a class="nav-l" href="#download" style="color: #334155">Download</a>
+<a class="nav-l" href="#domande" style="color: #334155">Domande</a>
+<a class="btn btn-ink nav-cta" href="#prezzi" style="background: #0B1B2B; color: #FFFFFF; padding: 12px 18px; border-radius: 10px; font-weight: 600">Prova gratuita</a>
+</div>
+</nav>
+</header>
+
+<!-- APERTURA -->
+<section id="inizio" class="hero" style="max-width: 1200px; margin: 0 auto; padding: 88px 24px 72px; display: flex; flex-wrap: wrap; align-items: center; gap: 56px">
+<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<div style="align-self: flex-start; display: flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #0F766E"><span style="width: 24px; height: 2px; background: #0F766E"></span>Software per l'ortodonzia · Mac e Windows</div>
+<h1 class="hero-h" style="margin: 0; font-size: 54px; line-height: 1.08; letter-spacing: -1.2px; font-weight: 700">La documentazione dei tuoi pazienti, in ordine, da sola.</h1>
+<p style="margin: 0; font-size: 19px; line-height: 1.6; color: #475569; max-width: 560px">Scatta le foto seguendo il tuo protocollo e inserisci la scheda SD nel computer. Ortho Route le mette nella cartella del paziente, Ortho Deck prepara la presentazione.</p>
+<p style="margin: 0; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; font-family: 'Inter Display', sans-serif; color: #0B1B2B"><span style="font-size: 15px; font-weight: 600; color: #64748B; text-decoration: line-through">20 minuti</span><span style="font-size: 26px; font-weight: 800; color: #0F766E; letter-spacing: -0.4px">meno di 3 minuti</span><span style="font-size: 15px; font-weight: 600; color: #475569">per paziente</span></p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 8px">
+<a class="btn btn-pri" href="#prezzi" style="background: #1D4ED8; color: #FFFFFF; padding: 15px 24px; border-radius: 12px; font-weight: 600; font-size: 16px">Prova gratis per 7 giorni</a>
+<a class="btn btn-sec" href="#come-funziona" style="background: #FFFFFF; color: #0B1B2B; padding: 14px 24px; border-radius: 12px; font-weight: 600; font-size: 16px; border: 1px solid #CBD5E1">Guarda come funziona</a>
+</div>
+<p style="margin: 0; font-size: 14px; color: #64748B">Le foto dei pazienti restano sul tuo computer: nessun server, nessun caricamento online.</p>
+</div>
+<div style="flex: 1 1 480px; min-width: 0">
+<div style="width: 100%; aspect-ratio: 16 / 10; background: #EEF2F7; border-radius: 18px; border: 1px solid #E2E8F0; overflow: hidden">
+<svg class="os-anim" viewBox="0 0 640 400" width="100%" height="100%" style="display: block; font-family: Inter, system-ui, sans-serif" role="img" aria-label="Scatti le foto, inserisci la scheda SD, la presentazione del paziente è pronta">
+<g class="os-s1">
+<rect x="156" y="98" width="74" height="30" rx="8" fill="#1E293B"></rect>
+<rect x="130" y="116" width="250" height="160" rx="22" fill="#0B1B2B"></rect>
+<rect x="334" y="132" width="30" height="16" rx="4" fill="#E2E8F0"></rect>
+<circle cx="255" cy="198" r="58" fill="#1E293B" stroke="#334155" stroke-width="8"></circle>
+<circle cx="255" cy="198" r="34" fill="#1D4ED8"></circle>
+<circle cx="243" cy="186" r="9" fill="#FFFFFF" opacity=".55"></circle>
+<g class="os-flash"><circle cx="349" cy="140" r="34" fill="#FFFFFF" opacity=".9"></circle><circle cx="349" cy="140" r="60" fill="#FFFFFF" opacity=".35"></circle></g>
+<g transform="translate(420 96)"><g class="os-t1"><rect width="100" height="64" rx="8" fill="#FFFFFF" stroke="#E2E8F0"></rect><rect x="6" y="6" width="88" height="52" rx="5" fill="#F4C7CC"></rect><rect x="22" y="22" width="56" height="10" rx="3" fill="#FFFFFF"></rect><rect x="22" y="34" width="56" height="8" rx="3" fill="#FFFFFF" opacity=".85"></rect></g></g>
+<g transform="translate(420 172)"><g class="os-t2"><rect width="100" height="64" rx="8" fill="#FFFFFF" stroke="#E2E8F0"></rect><rect x="6" y="6" width="88" height="52" rx="5" fill="#F4C7CC"></rect><rect x="30" y="20" width="46" height="12" rx="3" fill="#FFFFFF"></rect><rect x="30" y="34" width="46" height="9" rx="3" fill="#FFFFFF" opacity=".85"></rect></g></g>
+<g transform="translate(420 248)"><g class="os-t3"><rect width="100" height="64" rx="8" fill="#FFFFFF" stroke="#E2E8F0"></rect><rect x="6" y="6" width="88" height="52" rx="5" fill="#E9D5C3"></rect><circle cx="50" cy="28" r="13" fill="#C8A88E"></circle><rect x="32" y="42" width="36" height="16" rx="8" fill="#C8A88E"></rect></g></g>
+<text x="320" y="352" text-anchor="middle" font-size="21" font-weight="700" fill="#0B1B2B">1 · Scatti le foto</text>
+</g>
+<g class="os-s2">
+<g class="os-sd"><path d="M60 276 H112 V306 H74 L60 294 Z" fill="#1D4ED8"></path><text x="84" y="296" font-size="12" font-weight="700" fill="#FFFFFF">SD</text></g>
+<rect x="150" y="62" width="340" height="215" rx="12" fill="#0B1B2B"></rect>
+<rect x="162" y="74" width="316" height="191" rx="4" fill="#FFFFFF"></rect>
+<path d="M110 277 H530 L510 300 H130 Z" fill="#CBD5E1"></path>
+<image href="/img/ortho-route.png" x="184" y="94" width="56" height="56"></image>
+<text x="254" y="118" font-size="20" font-weight="700" fill="#0B1B2B">Ortho Route</text>
+<text x="254" y="141" font-size="14" fill="#475569">Mario Rossi · 24 foto</text>
+<rect x="186" y="176" width="268" height="10" rx="5" fill="#E2E8F0"></rect>
+<rect class="os-bar" x="186" y="176" width="268" height="10" rx="5" fill="#0F766E"></rect>
+<text class="os-ok" x="186" y="222" font-size="14" font-weight="600" fill="#0F766E">✓ PAZIENTI › Mario Rossi › Seduta 3</text>
+<text x="320" y="352" text-anchor="middle" font-size="21" font-weight="700" fill="#0B1B2B">2 · Inserisci la scheda SD</text>
+</g>
+<g class="os-s3">
+<rect x="70" y="56" width="290" height="250" rx="14" fill="#FFFFFF" stroke="#E2E8F0"></rect>
+<circle cx="92" cy="78" r="5" fill="#F87171"></circle><circle cx="108" cy="78" r="5" fill="#FBBF24"></circle><circle cx="124" cy="78" r="5" fill="#34D399"></circle>
+<text x="146" y="83" font-size="14" font-weight="700" fill="#0B1B2B">Mario Rossi</text>
+<line x1="70" y1="98" x2="360" y2="98" stroke="#E2E8F0"></line>
+<path d="M90 114 h10 l4 4 h14 v14 h-28 z" fill="#60A5FA"></path><text x="128" y="129" font-size="14" fill="#334155">Seduta 1</text>
+<path d="M90 150 h10 l4 4 h14 v14 h-28 z" fill="#60A5FA"></path><text x="128" y="165" font-size="14" fill="#334155">Seduta 2</text>
+<path d="M90 186 h10 l4 4 h14 v14 h-28 z" fill="#60A5FA"></path><text x="128" y="201" font-size="14" fill="#334155">Seduta 3</text>
+<rect x="80" y="216" width="270" height="34" rx="7" fill="#EAF0FD"></rect>
+<image href="/img/ortho-deck.png" x="88" y="220" width="26" height="26"></image><text x="128" y="238" font-size="14" font-weight="600" fill="#1E3A8A">Mario Rossi.key</text>
+<g class="os-pop">
+<rect x="296" y="96" width="284" height="196" rx="12" fill="#0B1B2B"></rect>
+<text x="314" y="124" font-size="13" font-weight="700" fill="#FFFFFF">Mario Rossi · inizio</text>
+<rect x="314" y="138" width="76" height="60" rx="5" fill="#E9D5C3"></rect><rect x="400" y="138" width="76" height="60" rx="5" fill="#E9D5C3"></rect><rect x="486" y="138" width="76" height="60" rx="5" fill="#E9D5C3"></rect>
+<rect x="314" y="208" width="76" height="60" rx="5" fill="#F4C7CC"></rect><rect x="400" y="208" width="76" height="60" rx="5" fill="#F4C7CC"></rect><rect x="486" y="208" width="76" height="60" rx="5" fill="#F4C7CC"></rect>
+<rect x="414" y="230" width="48" height="9" rx="3" fill="#FFFFFF"></rect><rect x="414" y="241" width="48" height="7" rx="3" fill="#FFFFFF" opacity=".85"></rect>
+</g>
+<text x="320" y="352" text-anchor="middle" font-size="21" font-weight="700" fill="#0B1B2B">3 · La presentazione è pronta</text>
+</g>
+<circle cx="300" cy="378" r="5" fill="#CBD5E1"></circle><circle cx="320" cy="378" r="5" fill="#CBD5E1"></circle><circle cx="340" cy="378" r="5" fill="#CBD5E1"></circle>
+<circle class="os-s1" cx="300" cy="378" r="5" fill="#1D4ED8"></circle><circle class="os-s2" cx="320" cy="378" r="5" fill="#0F766E"></circle><circle class="os-s3" cx="340" cy="378" r="5" fill="#1D4ED8"></circle>
+</svg>
+</div>
+</div>
+</section>
+
+<!-- FIDUCIA -->
+<section aria-label="In breve" style="border-top: 1px solid #E5EAF0; border-bottom: 1px solid #E5EAF0; background: #FFFFFF">
+<div class="trust" style="max-width: 1200px; margin: 0 auto; padding: 32px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); row-gap: 24px">
+<div class="trust-c" style="padding: 4px 24px; border-left: 1px solid #E2E8F0; display: flex; flex-direction: column; gap: 6px"><div style="font-family: 'Inter Display', sans-serif; font-size: 16px; font-weight: 700; color: #0B1B2B">Progettato da un ortodontista</div><div style="font-size: 14px; line-height: 1.5; color: #64748B">Nato dalla pratica clinica quotidiana, in più studi.</div></div><div class="trust-c" style="padding: 4px 24px; border-left: 1px solid #E2E8F0; display: flex; flex-direction: column; gap: 6px"><div style="font-family: 'Inter Display', sans-serif; font-size: 16px; font-weight: 700; color: #0B1B2B">Le foto restano a te</div><div style="font-size: 14px; line-height: 1.5; color: #64748B">Nessun caricamento su server esterni.</div></div><div class="trust-c" style="padding: 4px 24px; border-left: 1px solid #E2E8F0; display: flex; flex-direction: column; gap: 6px"><div style="font-family: 'Inter Display', sans-serif; font-size: 16px; font-weight: 700; color: #0B1B2B">Protocollo fotografico completo</div><div style="font-size: 14px; line-height: 1.5; color: #64748B">Intraorali, extraorali, OPT e teleradiografia.</div></div><div class="trust-c" style="padding: 4px 24px; border-left: 1px solid #E2E8F0; display: flex; flex-direction: column; gap: 6px"><div style="font-family: 'Inter Display', sans-serif; font-size: 16px; font-weight: 700; color: #0B1B2B">Mac e Windows</div><div style="font-size: 14px; line-height: 1.5; color: #64748B">Con le cartelle che usi già, anche su iCloud o OneDrive.</div></div>
+</div>
+</section>
+
+<!-- COME FUNZIONA -->
+<section id="come-funziona" style="background: #F6F8FB; border-top: 1px solid #E5EAF0; border-bottom: 1px solid #E5EAF0">
+<div style="max-width: 1200px; margin: 0 auto; padding: 88px 24px; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 720px">
+<h2 class="sec-h" style="margin: 0; font-size: 40px; letter-spacing: -0.8px; font-weight: 700">Tre passaggi, e la seduta è archiviata</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #475569">Il protocollo di scatto resta il tuo. Cambia solo quello che succede dopo.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px">
+<div style="border-top: 2px solid #0B1B2B; padding: 24px 4px 0; display: flex; flex-direction: column; gap: 12px">
+<div style="font-family: 'Inter Display', sans-serif; font-weight: 800; font-size: 15px; color: #1D4ED8">01</div>
+<h3 style="margin: 0; font-size: 22px; font-weight: 700">Scatta</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #475569">Prima il nome del paziente, dallo schermo del gestionale o da un foglio. Poi le foto cliniche. Alla fine una foto nera, con il copriobiettivo: il paziente è chiuso.</p>
+</div>
+<div style="border-top: 2px solid #0B1B2B; padding: 24px 4px 0; display: flex; flex-direction: column; gap: 12px">
+<div style="font-family: 'Inter Display', sans-serif; font-weight: 800; font-size: 15px; color: #0F766E">02</div>
+<h3 style="margin: 0; font-size: 22px; font-weight: 700">Inserisci la scheda SD</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #475569">Ortho Route legge il nome dalla foto, capisce dal calendario in quale studio eri e salva ogni seduta nella cartella del paziente. Se è nuovo, la crea dal tuo modello.</p>
+</div>
+<div style="border-top: 2px solid #0B1B2B; padding: 24px 4px 0; display: flex; flex-direction: column; gap: 12px">
+<div style="font-family: 'Inter Display', sans-serif; font-weight: 800; font-size: 15px; color: #1D4ED8">03</div>
+<h3 style="margin: 0; font-size: 22px; font-weight: 700">Apri la presentazione</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #475569">Ortho Deck riconosce ogni foto e la mette nella sua slide: frontali, laterali e occlusali orientate, OPT e teleradiografia nelle loro pagine.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ORTHO ROUTE -->
+<section id="ortho-route" style="max-width: 1200px; margin: 0 auto; padding: 96px 24px 48px; display: flex; flex-wrap: wrap; align-items: center; gap: 56px">
+<div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; align-items: center; gap: 14px">
+<img src="/img/ortho-route.png" alt="Icona di Ortho Route" style="width: 64px; height: 64px">
+<h2 class="sec-h" style="margin: 0; font-size: 36px; letter-spacing: -0.6px; font-weight: 700">Ortho Route</h2>
+</div>
+<p style="margin: 0; font-size: 19px; line-height: 1.6; color: #334155">Ogni foto nella cartella giusta, in ogni studio in cui lavori.</p>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 16px; line-height: 1.5; color: #334155">
+<li style="display: flex; gap: 12px"><span style="color: #0F766E; font-weight: 700">✓</span>Legge il nome del paziente dalla prima foto</li>
+<li style="display: flex; gap: 12px"><span style="color: #0F766E; font-weight: 700">✓</span>Sceglie lo studio dal tuo calendario del giorno</li>
+<li style="display: flex; gap: 12px"><span style="color: #0F766E; font-weight: 700">✓</span>Crea il paziente nuovo dalla tua cartella modello e numera le sedute</li>
+<li style="display: flex; gap: 12px"><span style="color: #0F766E; font-weight: 700">✓</span>Se un nome somiglia a un paziente esistente, ti chiede conferma</li>
+<li style="display: flex; gap: 12px"><span style="color: #0F766E; font-weight: 700">✓</span>Quello che non è sicuro finisce in «Da verificare», mai nel posto sbagliato</li>
+</ul>
+</div>
+<div style="flex: 1 1 480px; min-width: 0">
+<div style="width: 100%; aspect-ratio: 4 / 3; background: #E6F6F3; border-radius: 18px; overflow: hidden">
+<svg class="or-anim" viewBox="0 0 640 480" width="100%" height="100%" style="display: block; font-family: Inter, system-ui, sans-serif" role="img" aria-label="Inserisci la scheda SD: Ortho Route crea la cartella del paziente con le foto della seduta">
+<g class="or-s1">
+<g class="or-sd"><path d="M52 316 H124 V340 H66 L52 328 Z" fill="#0F766E"></path><text x="76" y="333" font-size="12" font-weight="700" fill="#FFFFFF">SD</text></g>
+<rect x="150" y="100" width="340" height="215" rx="12" fill="#0B1B2B"></rect>
+<rect x="162" y="112" width="316" height="191" rx="4" fill="#FFFFFF"></rect>
+<path d="M110 315 H530 L510 340 H130 Z" fill="#CBD5E1"></path>
+<image href="/img/ortho-route.png" x="184" y="134" width="60" height="60"></image>
+<text x="258" y="160" font-size="21" font-weight="700" fill="#0B1B2B">Ortho Route</text>
+<text x="258" y="184" font-size="14" fill="#475569">Lettura della scheda SD…</text>
+<rect x="186" y="226" width="268" height="10" rx="5" fill="#E2E8F0"></rect>
+<rect class="or-bar" x="186" y="226" width="268" height="10" rx="5" fill="#0F766E"></rect>
+<text x="186" y="268" font-size="14" fill="#475569">Mario Rossi · 24 foto</text>
+<text x="320" y="420" text-anchor="middle" font-size="22" font-weight="700" fill="#0B1B2B">Inserisci la scheda SD</text>
+</g>
+<g class="or-s2">
+<rect x="90" y="60" width="460" height="310" rx="14" fill="#FFFFFF" stroke="#CBD5E1"></rect>
+<circle cx="114" cy="84" r="6" fill="#F87171"></circle><circle cx="132" cy="84" r="6" fill="#FBBF24"></circle><circle cx="150" cy="84" r="6" fill="#34D399"></circle>
+<text x="176" y="89" font-size="14" font-weight="600" fill="#475569">PAZIENTI</text>
+<line x1="90" y1="106" x2="550" y2="106" stroke="#E2E8F0"></line>
+<path d="M118 124 h22 l7 7 h29 v34 h-58 z" fill="#99F6E4"></path><text x="190" y="150" font-size="15" fill="#334155">Bianchi Laura</text>
+<path d="M118 176 h22 l7 7 h29 v34 h-58 z" fill="#99F6E4"></path><text x="190" y="202" font-size="15" fill="#334155">Esposito Luca</text>
+<g class="or-f1"><rect x="104" y="220" width="432" height="52" rx="10" fill="#E6F6F3" stroke="#0F766E" stroke-width="2"></rect><path d="M118 228 h22 l7 7 h29 v34 h-58 z" fill="#0F766E"></path><text x="190" y="254" font-size="15" font-weight="700" fill="#0B1B2B">Mario Rossi</text><rect x="442" y="236" width="80" height="22" rx="11" fill="#0F766E"></rect><text x="482" y="252" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">NUOVO</text></g>
+<g class="or-f2"><rect x="150" y="288" width="92" height="66" rx="8" fill="#F4C7CC"></rect><rect x="170" y="310" width="52" height="10" rx="3" fill="#FFFFFF"></rect><rect x="170" y="322" width="52" height="8" rx="3" fill="#FFFFFF" opacity=".85"></rect></g>
+<g class="or-f3"><rect x="256" y="288" width="92" height="66" rx="8" fill="#E9D5C3"></rect><circle cx="302" cy="314" r="13" fill="#C8A88E"></circle><rect x="284" y="330" width="36" height="16" rx="8" fill="#C8A88E"></rect></g>
+<g class="or-f4"><rect x="362" y="288" width="92" height="66" rx="8" fill="#F4C7CC"></rect><rect x="384" y="312" width="48" height="12" rx="3" fill="#FFFFFF"></rect><rect x="384" y="326" width="48" height="9" rx="3" fill="#FFFFFF" opacity=".85"></rect></g>
+<text x="468" y="326" font-size="13" font-weight="600" fill="#0F766E">Seduta 1</text>
+<text x="320" y="420" text-anchor="middle" font-size="22" font-weight="700" fill="#0B1B2B">La cartella del paziente è pronta</text>
+</g>
+<circle cx="310" cy="448" r="5" fill="#99F6E4"></circle><circle cx="330" cy="448" r="5" fill="#99F6E4"></circle>
+<circle class="or-s1" cx="310" cy="448" r="5" fill="#0F766E"></circle><circle class="or-s2" cx="330" cy="448" r="5" fill="#0F766E"></circle>
+</svg>
+</div>
+</div>
+</section>
+
+<!-- ORTHO DECK -->
+<section id="ortho-deck" style="max-width: 1200px; margin: 0 auto; padding: 48px 24px 96px; display: flex; flex-wrap: wrap-reverse; align-items: center; gap: 56px">
+<div style="flex: 1 1 480px; min-width: 0">
+<div style="width: 100%; aspect-ratio: 4 / 3; background: #EAF0FD; border-radius: 18px; overflow: hidden">
+<svg class="od-anim" viewBox="0 0 640 480" width="100%" height="100%" style="display: block; font-family: Inter, system-ui, sans-serif" role="img" aria-label="Le foto della seduta diventano una presentazione Keynote">
+<g class="od-win"><rect x="90" y="60" width="460" height="300" rx="14" fill="#FFFFFF" stroke="#CBD5E1"></rect>
+<circle cx="114" cy="84" r="6" fill="#F87171"></circle><circle cx="132" cy="84" r="6" fill="#FBBF24"></circle><circle cx="150" cy="84" r="6" fill="#34D399"></circle>
+<text x="176" y="89" font-size="14" font-weight="600" fill="#475569">Mario Rossi › Seduta 1</text>
+<line x1="90" y1="106" x2="550" y2="106" stroke="#E2E8F0"></line></g>
+<g class="od-sl"><rect x="70" y="60" width="500" height="340" rx="16" fill="#0B1B2B"></rect></g>
+<g class="od-p1"><rect x="255" y="90" width="130" height="80" rx="8" fill="#F4C7CC"></rect><path d="M285 110 Q320 175 355 110" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round"></path></g><g class="od-p2"><rect x="100" y="190" width="130" height="80" rx="8" fill="#F4C7CC"></rect><rect x="116" y="216" width="74" height="13" rx="4" fill="#FFFFFF"></rect><rect x="116" y="232" width="74" height="11" rx="4" fill="#FFFFFF" opacity=".85"></rect></g><g class="od-p3"><rect x="255" y="190" width="130" height="80" rx="8" fill="#F4C7CC"></rect><rect x="283" y="216" width="74" height="13" rx="4" fill="#FFFFFF"></rect><rect x="283" y="232" width="74" height="11" rx="4" fill="#FFFFFF" opacity=".85"></rect></g><g class="od-p4"><rect x="410" y="190" width="130" height="80" rx="8" fill="#F4C7CC"></rect><rect x="450" y="216" width="74" height="13" rx="4" fill="#FFFFFF"></rect><rect x="450" y="232" width="74" height="11" rx="4" fill="#FFFFFF" opacity=".85"></rect></g><g class="od-p5"><rect x="255" y="290" width="130" height="80" rx="8" fill="#F4C7CC"></rect><path d="M285 350 Q320 285 355 350" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round"></path></g>
+<g class="od-l1"><text x="320" y="440" text-anchor="middle" font-size="22" font-weight="700" fill="#0B1B2B">Le foto della seduta…</text></g>
+<g class="od-l2"><text x="320" y="440" text-anchor="middle" font-size="22" font-weight="700" fill="#0B1B2B">…diventano la presentazione</text></g>
+</svg>
+</div>
+</div>
+<div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; align-items: center; gap: 14px">
+<img src="/img/ortho-deck.png" alt="Icona di Ortho Deck" style="width: 64px; height: 64px">
+<h2 class="sec-h" style="margin: 0; font-size: 36px; letter-spacing: -0.6px; font-weight: 700">Ortho Deck</h2>
+</div>
+<p style="margin: 0; font-size: 19px; line-height: 1.6; color: #334155">Da 20 minuti a meno di 3 per paziente. Con la documentazione in ordine, meno di un minuto.</p>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 16px; line-height: 1.5; color: #334155">
+<li style="display: flex; gap: 12px"><span style="color: #1D4ED8; font-weight: 700">✓</span>Riconosce intraorali, extraorali e profili dall'ordine di scatto</li>
+<li style="display: flex; gap: 12px"><span style="color: #1D4ED8; font-weight: 700">✓</span>Allinea le frontali sulla linea bipupillare e il piano occlusale</li>
+<li style="display: flex; gap: 12px"><span style="color: #1D4ED8; font-weight: 700">✓</span>Specchia e ruota laterali e occlusali scattate con lo specchio</li>
+<li style="display: flex; gap: 12px"><span style="color: #1D4ED8; font-weight: 700">✓</span>Scarta i doppioni tenendo la foto migliore</li>
+<li style="display: flex; gap: 12px"><span style="color: #1D4ED8; font-weight: 700">✓</span>Aggiunge progress e radiografie al Keynote che hai già</li>
+</ul>
+</div>
+</section>
+
+<!-- INSIEME + PRIVACY -->
+<section style="background: #0B1B2B; color: #FFFFFF">
+<div style="max-width: 1200px; margin: 0 auto; padding: 88px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<h2 class="sec-h" style="margin: 0; font-size: 34px; letter-spacing: -0.6px; font-weight: 700">Insieme lavorano da sole</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.65; color: #CBD5E1">Con la Suite, appena Ortho Route chiude un paziente parte Ortho Deck. Se la documentazione è completa crea un Keynote nuovo; se è un progress, aggiunge la slide in fondo a quello che hai già. Le radiografie che aggiungi a fine giornata entrano nella presentazione da sole.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 16px">
+<h2 class="sec-h" style="margin: 0; font-size: 34px; letter-spacing: -0.6px; font-weight: 700">I dati dei pazienti restano tuoi</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.65; color: #CBD5E1">Tutto avviene sul tuo computer, nelle cartelle che usi già, anche su iCloud o OneDrive. Le foto non passano da nessun server di Ortho Suite.</p>
+</div>
+</div>
+</section>
+
+<!-- PRATICA CLINICA -->
+<section id="clinica" style="max-width: 1200px; margin: 0 auto; padding: 96px 24px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 56px; align-items: start">
+<div style="display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #0F766E"><span style="width: 24px; height: 2px; background: #0F766E"></span>Nato in studio</div>
+<h2 class="sec-h" style="margin: 0; font-size: 40px; letter-spacing: -0.8px; font-weight: 700; line-height: 1.12">Progettato da un ortodontista, per gli ortodontisti</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.65; color: #475569">Ortho Suite nasce dal lavoro di un ortodontista che opera in più studi e documenta ogni seduta con foto e radiografie. L'ordine di scatto, la struttura delle cartelle e l'impaginazione delle slide seguono il modo in cui si lavora alla poltrona.</p>
+</div>
+<div>
+<div style="font-family: 'Inter Display', sans-serif; font-size: 18px; font-weight: 700; color: #0B1B2B; padding-bottom: 8px">Cosa trovi nella presentazione</div>
+<div style="display: grid; grid-template-columns: 150px 1fr; gap: 16px; padding: 16px 0; border-top: 1px solid #E2E8F0"><div style="font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #1D4ED8">Extraorali</div><div style="font-size: 16px; line-height: 1.55; color: #334155">Frontale e profilo, nell'ordine del tuo protocollo.</div></div><div style="display: grid; grid-template-columns: 150px 1fr; gap: 16px; padding: 16px 0; border-top: 1px solid #E2E8F0"><div style="font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #1D4ED8">Intraorali</div><div style="font-size: 16px; line-height: 1.55; color: #334155">Frontale, laterali e occlusali, specchiate e ruotate.</div></div><div style="display: grid; grid-template-columns: 150px 1fr; gap: 16px; padding: 16px 0; border-top: 1px solid #E2E8F0"><div style="font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #1D4ED8">Radiografie</div><div style="font-size: 16px; line-height: 1.55; color: #334155">OPT e teleradiografia nelle loro pagine.</div></div><div style="display: grid; grid-template-columns: 150px 1fr; gap: 16px; padding: 16px 0; border-top: 1px solid #E2E8F0"><div style="font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #1D4ED8">Progress</div><div style="font-size: 16px; line-height: 1.55; color: #334155">Una slide in fondo per ogni controllo.</div></div><div style="border-top: 1px solid #E2E8F0"></div>
+<p style="margin: 16px 0 0; font-size: 14px; line-height: 1.6; color: #64748B">Ortho Suite non è un dispositivo medico e non esegue diagnosi: organizza il materiale, la valutazione clinica resta tua.</p>
+</div>
+</section>
+
+<!-- PREZZI -->
+<section id="prezzi" style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<h2 class="sec-h" style="margin: 0; font-size: 40px; letter-spacing: -0.8px; font-weight: 700">Prezzi</h2>
+<p style="margin: 0; font-size: 18px; color: #475569">Abbonamento mensile o annuale, con due mesi gratis. Disdici quando vuoi. Prova gratuita di 7 giorni, senza carta.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; align-items: stretch">
+<div style="border: 1px solid #E2E8F0; border-radius: 18px; padding: 32px; display: flex; flex-direction: column; gap: 16px">
+<h3 style="margin: 0; font-size: 22px; font-weight: 700">Ortho Route</h3>
+<p style="margin: 0; font-size: 15px; color: #64748B">Smistamento automatico delle foto</p>
+<div style="display: flex; flex-direction: column; gap: 4px"><div style="font-family: 'Inter Display', sans-serif; font-size: 36px; font-weight: 700; color: #0B1B2B">15 €<span style="font-size: 16px; font-weight: 500; color: #64748B"> / mese</span></div><div style="font-size: 14px; color: #475569">oppure 150 € / anno · 2 mesi gratis</div></div>
+<a class="btn btn-sec" href="#acquista-route" data-acquista="route" style="margin-top: auto; text-align: center; border: 1px solid #CBD5E1; color: #0B1B2B; padding: 13px; border-radius: 12px; font-weight: 600">Acquista Ortho Route</a>
+</div>
+<div style="border: 2px solid #1D4ED8; border-radius: 18px; padding: 32px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px"><h3 style="margin: 0; font-size: 22px; font-weight: 700">Ortho Suite</h3><span style="font-size: 12px; font-weight: 700; color: #FFFFFF; background: #1D4ED8; padding: 5px 10px; border-radius: 999px">Consigliato</span></div>
+<p style="margin: 0; font-size: 15px; color: #64748B">Ortho Route + Ortho Deck, collegati</p>
+<div style="display: flex; flex-direction: column; gap: 4px"><div style="font-family: 'Inter Display', sans-serif; font-size: 36px; font-weight: 700; color: #0B1B2B">25 €<span style="font-size: 16px; font-weight: 500; color: #64748B"> / mese</span></div><div style="font-size: 14px; color: #475569">oppure 250 € / anno · 2 mesi gratis</div></div>
+<div style="border-top: 1px solid #E2E8F0; padding-top: 14px; display: flex; flex-direction: column; gap: 4px"><div style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #0F766E">Studenti e specializzandi</div><div style="font-family: 'Inter Display', sans-serif; font-size: 22px; font-weight: 700; color: #0B1B2B">20 €<span style="font-size: 14px; font-weight: 500; color: #64748B"> / mese</span></div><div style="font-size: 14px; color: #475569">oppure 200 € / anno · <a href="mailto:info@orthosuite.it?subject=Tariffa%20studenti%20Ortho%20Suite" style="color: #1D4ED8; font-weight: 600">Richiedi la tariffa studenti</a></div></div>
+<a class="btn btn-pri" href="#acquista-suite" data-acquista="suite" style="margin-top: auto; text-align: center; background: #1D4ED8; color: #FFFFFF; padding: 14px; border-radius: 12px; font-weight: 600">Acquista la Suite</a>
+</div>
+<div style="border: 1px solid #E2E8F0; border-radius: 18px; padding: 32px; display: flex; flex-direction: column; gap: 16px">
+<h3 style="margin: 0; font-size: 22px; font-weight: 700">Ortho Deck</h3>
+<p style="margin: 0; font-size: 15px; color: #64748B">Presentazioni del caso automatiche</p>
+<div style="display: flex; flex-direction: column; gap: 4px"><div style="font-family: 'Inter Display', sans-serif; font-size: 36px; font-weight: 700; color: #0B1B2B">15 €<span style="font-size: 16px; font-weight: 500; color: #64748B"> / mese</span></div><div style="font-size: 14px; color: #475569">oppure 150 € / anno · 2 mesi gratis</div></div>
+<a class="btn btn-sec" href="#acquista-deck" data-acquista="deck" style="margin-top: auto; text-align: center; border: 1px solid #CBD5E1; color: #0B1B2B; padding: 13px; border-radius: 12px; font-weight: 600">Acquista Ortho Deck</a>
+</div>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.6; color: #64748B">Prezzi con IVA italiana inclusa; se acquisti con partita IVA o da un altro Paese, il totale esatto è calcolato al pagamento. Pagamento sicuro gestito da Freemius, che agisce come rivenditore ed emette la ricevuta. Ogni abbonamento vale per un computer: se lavori in più studi con il tuo portatile, ne basta uno; per cambiare computer basta disattivare la licenza sul vecchio. La tariffa studenti e specializzandi richiede il certificato di iscrizione al corso di laurea o alla scuola di specializzazione, da rinnovare ogni anno.</p>
+</section>
+
+<!-- DOMANDE -->
+
+
+<!-- CONTATTI -->
+<section id="domande" style="background: #F6F8FB; border-top: 1px solid #E5EAF0">
+<div style="max-width: 1200px; margin: 0 auto; padding: 88px 24px; display: flex; flex-direction: column; gap: 28px">
+<h2 class="sec-h" style="margin: 0; font-size: 40px; letter-spacing: -0.8px; font-weight: 700">Domande frequenti</h2>
+<div style="display: flex; flex-direction: column; gap: 22px; max-width: 820px">
+<div style="border-bottom: 1px solid #E2E8F0; padding-bottom: 22px"><h3 style="margin: 0 0 8px; font-size: 19px; font-weight: 700">Ortho Suite è un dispositivo medico?</h3><p style="margin: 0; font-size: 16px; line-height: 1.6; color: #475569">No. Ortho Suite non è un dispositivo medico e non esegue diagnosi né misurazioni cliniche. Archivia le foto e le radiografie e le impagina in una presentazione: la valutazione del caso resta sempre del professionista.</p></div>
+<div style="border-bottom: 1px solid #E2E8F0; padding-bottom: 22px"><h3 style="margin: 0 0 8px; font-size: 19px; font-weight: 700">Che fotocamera serve?</h3><p style="margin: 0; font-size: 16px; line-height: 1.6; color: #475569">Quella che usi già: basta che salvi su scheda SD.</p></div>
+<div style="border-bottom: 1px solid #E2E8F0; padding-bottom: 22px"><h3 style="margin: 0 0 8px; font-size: 19px; font-weight: 700">Funziona su Mac e su Windows?</h3><p style="margin: 0; font-size: 16px; line-height: 1.6; color: #475569">Sì, entrambe le app hanno una versione per Mac e una per Windows.</p></div>
+<div style="border-bottom: 1px solid #E2E8F0; padding-bottom: 22px"><h3 style="margin: 0 0 8px; font-size: 19px; font-weight: 700">Lavoro in più studi: come fa a sapere dove mettere le foto?</h3><p style="margin: 0; font-size: 16px; line-height: 1.6; color: #475569">Associ una parola del tuo calendario a ogni studio, per esempio il nome della clinica. Il giorno dello scatto Ortho Route guarda il calendario e sceglie la cartella.</p></div>
+<div style="border-bottom: 1px solid #E2E8F0; padding-bottom: 22px"><h3 style="margin: 0 0 8px; font-size: 19px; font-weight: 700">Sono specializzando: come ottengo la tariffa ridotta?</h3><p style="margin: 0; font-size: 16px; line-height: 1.6; color: #475569">Inviaci il certificato di iscrizione alla scuola di specializzazione o al corso di laurea. La tariffa vale un anno e si rinnova con un nuovo certificato.</p></div>
+<div style="border-bottom: 1px solid #E2E8F0; padding-bottom: 22px"><h3 style="margin: 0 0 8px; font-size: 19px; font-weight: 700">Le foto vengono caricate su internet?</h3><p style="margin: 0; font-size: 16px; line-height: 1.6; color: #475569">No. Ortho Route e Ortho Deck lavorano sul tuo computer, nelle tue cartelle. Le foto finiscono su iCloud o OneDrive solo se le tue cartelle sono già sincronizzate lì.</p></div>
+<div style="border-bottom: 1px solid #E2E8F0; padding-bottom: 22px"><h3 style="margin: 0 0 8px; font-size: 19px; font-weight: 700">Come aggiungo OPT e teleradiografia?</h3><p style="margin: 0; font-size: 16px; line-height: 1.6; color: #475569">Salva il file nella cartella del paziente con «opt» o «tele» nel nome: Ortho Deck lo inserisce nella sua slide.</p></div>
+<div style="border-bottom: 1px solid #E2E8F0; padding-bottom: 22px"><h3 style="margin: 0 0 8px; font-size: 19px; font-weight: 700">Devo cambiare il modo in cui fotografo?</h3><p style="margin: 0; font-size: 16px; line-height: 1.6; color: #475569">Aggiungi solo la foto del nome all'inizio e la foto nera alla fine. L'ordine delle foto cliniche si imposta nelle preferenze.</p></div>
+<div style="border-bottom: 1px solid #E2E8F0; padding-bottom: 22px"><h3 style="margin: 0 0 8px; font-size: 19px; font-weight: 700">Chi fa il backup delle foto?</h3><p style="margin: 0; font-size: 16px; line-height: 1.6; color: #475569">Tu, come oggi. Le foto restano solo sul tuo computer e noi non ne teniamo copia: tieni attivo Time Machine, iCloud o OneDrive sulle cartelle dei pazienti.</p></div>
+<div style="border-bottom: 1px solid #E2E8F0; padding-bottom: 22px"><h3 style="margin: 0 0 8px; font-size: 19px; font-weight: 700">Posso disdire o cambiare piano?</h3><p style="margin: 0; font-size: 16px; line-height: 1.6; color: #475569">Sì, quando vuoi. Se disdici, l'abbonamento resta attivo fino alla fine del periodo già pagato e poi non si rinnova. Se passi alla Suite il cambio è immediato e paghi solo la differenza; se torni a una sola app, il cambio vale dal rinnovo successivo.</p></div>
+</div>
+</div>
+</section><section id="contatti" style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center">
+<h2 class="sec-h" style="margin: 0; font-size: 40px; letter-spacing: -0.8px; font-weight: 700">Hai una domanda?</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #475569; max-width: 620px">Scrivici per assistenza, per la tariffa studenti o per qualsiasi dubbio prima dell'acquisto. Ti rispondiamo entro un giorno lavorativo.</p>
+<a class="btn btn-pri" href="mailto:info@orthosuite.it" style="background: #1D4ED8; color: #FFFFFF; padding: 16px 28px; border-radius: 12px; font-weight: 600; font-size: 17px">Scrivi a info@orthosuite.it</a>
+</section>
+
+<!-- DOWNLOAD -->
+<section id="download" style="background: #F6F8FB; border-top: 1px solid #E5EAF0"><div style="max-width: 1200px; margin: 0 auto; padding: 80px 24px; display: flex; flex-direction: column; gap: 28px">
+<h2 class="sec-h" style="margin: 0; font-size: 40px; letter-spacing: -0.8px; font-weight: 700">Download</h2>
+<p style="margin: 0; font-size: 18px; color: #475569; max-width: 720px">Scarica l'app per il tuo computer. Dopo l'acquisto ricevi via email la chiave di licenza da inserire al primo avvio.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px">
+<div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 12px"><h3 style="margin: 0; font-size: 20px; font-weight: 700">Ortho Route</h3><a class="btn btn-sec" href="/download/Ortho-Route-Mac.zip" style="text-align: center; border: 1px solid #CBD5E1; color: #0B1B2B; padding: 12px; border-radius: 12px; font-weight: 600">Scarica per Mac</a><a class="btn btn-sec" href="/download/Ortho-Route-Windows.zip" style="text-align: center; border: 1px solid #CBD5E1; color: #0B1B2B; padding: 12px; border-radius: 12px; font-weight: 600">Scarica per Windows</a></div>
+<div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 12px"><h3 style="margin: 0; font-size: 20px; font-weight: 700">Ortho Deck</h3><a class="btn btn-sec" href="/download/Ortho-Deck-Mac.zip" style="text-align: center; border: 1px solid #CBD5E1; color: #0B1B2B; padding: 12px; border-radius: 12px; font-weight: 600">Scarica per Mac</a><a class="btn btn-sec" href="/download/Ortho-Deck-Windows.zip" style="text-align: center; border: 1px solid #CBD5E1; color: #0B1B2B; padding: 12px; border-radius: 12px; font-weight: 600">Scarica per Windows</a></div>
+</div>
+<p style="margin: 0; font-size: 14px; color: #64748B">Mac: app firmata e verificata da Apple. Windows: al primo avvio, se compare «Windows ha protetto il PC», scegli «Ulteriori informazioni» e poi «Esegui comunque».</p>
+</div></section>
+
+
+
+</div>
+<script src="/js/acquista.js" defer></script></body></html>
