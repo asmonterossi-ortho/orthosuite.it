@@ -1,8 +1,0 @@
-Cartella dei download di Ortho Suite.
-Caricare qui i 4 file, con questi nomi esatti (gia' impostati in Freemius come link di download):
-  Ortho-Deck-Mac.zip
-  Ortho-Deck-Windows.zip
-  Ortho-Route-Mac.zip
-  Ortho-Route-Windows.zip
-Le versioni Mac devono essere quelle firmate, notarizzate e graffate (cartella ~/firma_app).
-Per una nuova versione basta sostituire il file mantenendo lo stesso nome.
