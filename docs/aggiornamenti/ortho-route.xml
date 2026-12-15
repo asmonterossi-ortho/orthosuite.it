@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Appcast Sparkle di Ortho Route. Le voci <item> vanno generate con lo strumento generate_appcast di Sparkle,
+     che aggiunge la firma EdDSA di ogni versione. Finché non c'è nessuna voce, l'app non propone aggiornamenti. -->
+<rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
+  <channel>
+    <title>Ortho Route</title>
+    <language>it</language>
+  </channel>
+</rss>
