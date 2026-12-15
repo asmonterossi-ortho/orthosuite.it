@@ -1,0 +1,8 @@
+/* Font Inter e Inter Display (SIL Open Font License 1.1), serviti da questo sito: nessuna richiesta a server esterni. */
+@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/Inter-Regular.woff') format('woff')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url('/fonts/Inter-Medium.woff') format('woff')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url('/fonts/Inter-SemiBold.woff') format('woff')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:700;font-display:swap;src:url('/fonts/Inter-Bold.woff') format('woff')}
+@font-face{font-family:'Inter Display';font-style:normal;font-weight:600;font-display:swap;src:url('/fonts/InterDisplay-SemiBold.woff') format('woff')}
+@font-face{font-family:'Inter Display';font-style:normal;font-weight:700;font-display:swap;src:url('/fonts/InterDisplay-Bold.woff') format('woff')}
+@font-face{font-family:'Inter Display';font-style:normal;font-weight:800;font-display:swap;src:url('/fonts/InterDisplay-ExtraBold.woff') format('woff')}
