@@ -54,7 +54,9 @@
         public_key: p.public_key,
         image: location.origin + p.immagine
       });
-      return checkout.open({ licenses: 1, billing_cycle: ciclo });
+      var opzioni = { licenses: 1, billing_cycle: ciclo };
+      if (el.hasAttribute('data-prova')) opzioni.trial = true; // prova gratuita di 7 giorni (senza carta, come da piano)
+      return checkout.open(opzioni);
     }).catch(function () {
       avviso(el, 'Il pagamento non si è aperto. Controlla la connessione e riprova, oppure scrivi a info@orthosuite.it.');
     }).then(function () { el.removeAttribute('aria-busy'); });
