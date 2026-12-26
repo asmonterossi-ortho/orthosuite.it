@@ -8,7 +8,7 @@
   var PRODOTTI = {
     deck:  { product_id: 48500, plan_id: 85738, public_key: 'pk_3da8225a268fd79f01fe40abfb129', immagine: '/img/ortho-deck.png' },
     route: { product_id: 48504, plan_id: 85739, public_key: 'pk_bbcaffbeaa84871d0066996eb7b58', immagine: '/img/ortho-route.png' },
-    suite: { product_id: 48506, plan_id: 85741, public_key: 'pk_fcff8fd86bc277ed74276d4b0fa6a', immagine: '/img/ortho-route.png' }
+    suite: { product_id: 48506, plan_id: 85741, public_key: 'pk_fcff8fd86bc277ed74276d4b0fa6a', immagine: '/img/ortho-route.png', licenze: 2 }  // 2 attivazioni: una per Ortho Route, una per Ortho Deck
   };
   var SCRIPT_FREEMIUS = 'https://checkout.freemius.com/js/v1/';
   var caricamento = null;
@@ -54,7 +54,7 @@
         public_key: p.public_key,
         image: location.origin + p.immagine
       });
-      var opzioni = { licenses: 1, billing_cycle: ciclo };
+      var opzioni = { licenses: p.licenze || 1, billing_cycle: ciclo };
       if (el.hasAttribute('data-prova')) opzioni.trial = true; // prova gratuita di 7 giorni (senza carta, come da piano)
       return checkout.open(opzioni);
     }).catch(function () {
